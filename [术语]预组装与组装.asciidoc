@@ -1,0 +1,162 @@
+ 预组装与组装最大的不同在于是否将UI代码块变为HTML代码块.以下为两次输出的文档树:
+预组装:
+```php
+...
+        object(DOMPage_PluginNode)#9 (2) {
+          ["child"]=>
+          array(0) {
+          }
+          ["nodeConf":protected]=>
+          array(3) {
+            ["type"]=>
+            string(10) "pluginNode"
+            ["ui"]=>
+            string(10) "weui@1.1.3"
+            ["data"]=>
+            array(6) {
+              ["type"]=>
+              string(7) "msgPage"
+              ["icon"]=>
+              string(7) "success"
+              ["title"]=>
+              string(12) "操作成功"
+              ["content"]=>
+              string(0) ""
+              ["buttons"]=>
+              array(1) {
+                [0]=>
+                object(DOMPage_PluginNode)#8 (2) {
+                  ["child"]=>
+                  array(0) {
+                  }
+                  ["nodeConf":protected]=>
+                  array(3) {
+                    ["type"]=>
+                    string(10) "pluginNode"
+                    ["ui"]=>
+                    string(10) "weui@1.1.3"
+                    ["data"]=>
+                    array(6) {
+                      ["type"]=>
+                      string(6) "button"
+                      ["styleType"]=>
+                      string(7) "primary"
+                      ["disenable"]=>
+                      bool(false)
+                      ["text"]=>
+                      string(10) "HelloWorld"
+                      ["attr"]=>
+                      array(1) {
+                        ["href"]=>
+                        string(22) "https://www.baidu.com/"
+                      }
+                      ["btype"]=>
+                      string(1) "a"
+                    }
+                 ...
+```
+可以看到，这里还没有变成DOM文档树，再来看组装后的:
+```php
+ [1]=>
+    object(DOMPage_PluginNode)#3 (2) {
+      ["child"]=>
+      array(1) {
+        [0]=>
+        object(DOMPage_PluginNode)#9 (2) {
+          ["child"]=>
+          array(0) {
+          }
+          ["nodeConf":protected]=>
+          array(5) {
+            ["type"]=>
+            string(7) "HTMLTag"
+            ["ui"]=>
+            string(10) "weui@1.1.3"
+            ["data"]=>
+            array(6) {
+              ["type"]=>
+              string(7) "msgPage"
+              ["icon"]=>
+              string(7) "success"
+              ["title"]=>
+              string(12) "操作成功"
+              ["content"]=>
+              string(0) ""
+              ["buttons"]=>
+              array(1) {
+                [0]=>
+                object(DOMPage_PluginNode)#8 (2) {
+                  ["child"]=>
+                  array(0) {
+                  }
+                  ["nodeConf":protected]=>
+                  array(6) {
+                    ["type"]=>
+                    string(7) "HTMLTag"
+                    ["ui"]=>
+                    string(10) "weui@1.1.3"
+                    ["data"]=>
+                    array(6) {
+                      ["type"]=>
+                      string(6) "button"
+                      ["styleType"]=>
+                      string(7) "primary"
+                      ["disenable"]=>
+                      bool(false)
+                      ["text"]=>
+                      string(10) "HelloWorld"
+                      ["attr"]=>
+                      array(1) {
+                        ["href"]=>
+                        string(22) "https://www.baidu.com/"
+                      }
+                      ["btype"]=>
+                      string(1) "a"
+                    }
+                    ["attr"]=>
+                    array(3) {
+                      ["class"]=>
+                      string(25) "weui-btn weui-btn_primary"
+                      ["create_time"]=>
+                      int(1550988025)
+                      ["href"]=>
+                      string(22) "https://www.baidu.com/"
+                    }
+                    ["inner"]=>
+                    string(10) "HelloWorld"
+                    ["tag"]=>
+                    string(1) "a"
+                  }
+                }
+              }
+              ["copyright"]=>
+              string(0) ""
+            }
+            ["tag"]=>
+            string(21) "pagebuilder-weui_page"
+            ["inner"]=>
+            string(901) "<div class="weui-msg">
+    <div class="weui-msg__icon-area"><i class="weui-icon-success weui-icon_msg"></i></div>
+    <div class="weui-msg__text-area">
+        <h2 class="weui-msg__title">操作成功</h2>
+        <p class="weui-msg__desc"></p>
+    </div>
+    <div class="weui-msg__opr-area">
+        <p class="weui-btn-area">
+            <a class="weui-btn weui-btn_primary" create_time="1550988025" href="https://www.baidu.com/">HelloWorld</a>
+        </p>
+    </div>
+    <div class="weui-msg__extra-area">
+        <div class="weui-footer">
+            <p class="weui-footer__links">
+                <a href="https://github.com/xieyi1393/pagebuilder" class="weui-footer__link">本页面建立于 PageBuilder 库</a> 
+            </p>
+            <p class="weui-footer__text">Designed by <a href="https://www.cnitai.com/">AirTeamAi Team</a><br></p>
+        </div>
+    </div>
+</div>"
+          }
+        }
+      }
+```
+可以看到很明显的HTML文档格式.
