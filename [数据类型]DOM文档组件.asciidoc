@@ -2,7 +2,6 @@
 ```php
 class DOMPage_PluginNode{
 	public $child;
-	protected $nodeConf;
 	public function appendChild(DOMPage_PluginNode $child);
 	public function setConf($id,$value);
 	public function getConf($id);
@@ -13,9 +12,6 @@ class DOMPage_PluginNode{
 ## 函数/变量解释
 ### child Array
 Child为此DOM节点下一级的DOM节点(子节点),一般请不要操作此变量，除非你是想读取DOM节点树并生成JSON格式的输出
-
-### nodeConf Array 
-nodeConf为此DOM节点的配置信息(如关联的UI库等)
 
 ### appendChild()
 加入一个DOM节点作为此节点的子节点
